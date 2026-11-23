@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Return to SpeakType Anywhere</title>
+<h1>Return to SpeakType Anywhere</h1><p id="status">Open the desktop app to verify your subscription.</p>
+<a id="open" hidden>Open SpeakType Anywhere</a>
+<script>
+const session = new URLSearchParams(location.search).get("session_id");
+if (/^cs_(test|live)_[A-Za-z0-9]+$/.test(session || "")) {
+  const link = document.getElementById("open");
+  link.href = "speaktype://billing/return?session_id=" + encodeURIComponent(session);
+  link.hidden = false;
+  location.assign(link.href);
+} else document.getElementById("status").textContent = "Missing checkout session. Open Usage & Billing in SpeakType Anywhere.";
+</script></html>
